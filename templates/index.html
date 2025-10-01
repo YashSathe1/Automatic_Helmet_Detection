@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Violation Records</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $.ajaxSetup({ cache: false });
+    </script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Violation Records</h1>
+            <p class="tagline">Live Detection of Helmet Violations</p>
+        </header>
+
+        <section class="feed-section">
+            <div class="cctv-screen">
+                <img src="{{ url_for('video_feed') }}" alt="Live Video Feed">
+                <div class="overlay-text">Live Feed</div>
+            </div>
+            <div class="live-info">
+                <div class="info-item">
+                    <span class="label">Total Violations</span>
+                    <span id="violation-count">0</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="detection-section">
+            <h3>Detected Violations</h3>
+            <table id="violations-table">
+                <thead>
+                    <tr>
+                        <th>Number Plate</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Dynamically filled by JS -->
+                </tbody>
+            </table>
+        </section>
+    </div>
+
+    <script>
+        function updateTable() {
+            $.ajax({
+                url: "/get_violations",
+                method: "GET",
+                success: function(data) {
+                    var tableBody = $("#violations-table tbody");
+                    tableBody.empty();
+                    if (data && data.length > 0) {
+                        $("#violation-count").text(data.length);
+                        data.forEach(function(row) {
+                            var newRow = $("<tr>");
+                            newRow.append("<td>" + row["Number Plate"] + "</td>");
+                            newRow.append("<td>" + row["Date"] + "</td>");
+                            newRow.append("<td>" + row["Time"] + "</td>");
+                            tableBody.append(newRow);
+                        });
+                    } else {
+                        $("#violation-count").text("0");
+                    }
+                },
+                error: function() {
+                    console.error("Error fetching violation data.");
+                }
+            });
+        }
+
+        $(document).ready(function() {
+            updateTable();
+            setInterval(updateTable, 5000);
+        });
+    </script>
+</body>
+</html>

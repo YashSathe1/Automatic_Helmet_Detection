@@ -1,0 +1,127 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #121212;
+    color: #e0e0e0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    width: 90%;
+    max-width: 1000px;
+    padding: 30px;
+    background-color: #1e1e1e;
+    border-radius: 12px;
+    box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.5);
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2.2rem;
+    color: #00c8ff;
+    margin-bottom: 5px;
+}
+
+header .tagline {
+    font-size: 1.1rem;
+    color: #aaaaaa;
+    margin-bottom: 20px;
+}
+
+.feed-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.cctv-screen {
+    position: relative;
+    width: 100%;
+    max-width: 900px; /* Increased max-width for larger video feed */
+    border: 5px solid #00c8ff; /* Thicker border */
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0px 4px 10px rgba(0, 200, 255, 0.3);
+    transition: transform 0.3s ease;
+    margin-bottom: 20px;
+}
+
+.cctv-screen img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 12px;
+}
+
+.overlay-text {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: rgba(0, 200, 255, 0.8);
+    padding: 5px 10px;
+    color: #121212;
+    font-size: 0.9rem;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+.live-info {
+    display: flex;
+    justify-content: center;
+    margin-top: 15px;
+    gap: 30px;
+    font-size: 1rem;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.label {
+    font-weight: bold;
+    color: #00c8ff;
+}
+
+.detection-section h3 {
+    font-size: 1.6rem;
+    color: #00c8ff;
+    margin-bottom: 10px;
+}
+
+table {
+    width: 100%;
+    margin-top: 10px;
+    border-collapse: collapse;
+    background-color: #333;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+th, td {
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid #444;
+    color: #e0e0e0;
+}
+
+th {
+    background-color: #00c8ff;
+    color: #121212;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+}
+
+tr:hover {
+    background-color: #444;
+}
